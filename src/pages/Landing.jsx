@@ -18,6 +18,12 @@ const FEATURES = [
   },
 ]
 
+const STEPS = [
+  { n: '1', title: 'Create your profile', text: 'Add your batch, company, skills and the city you live in.' },
+  { n: '2', title: 'Discover MSGIans', text: 'Browse the world map or search the directory by batch, city or skill.' },
+  { n: '3', title: 'Connect and chat', text: 'Send a request, and once accepted, message each other live.' },
+]
+
 export default function Landing() {
   const { user, loading } = useAuth()
 
@@ -72,6 +78,28 @@ export default function Landing() {
             <p className="mt-1 text-sm text-gray-600">{f.text}</p>
           </div>
         ))}
+      </section>
+
+      <section className="bg-gray-50 py-14">
+        <div className="mx-auto max-w-5xl px-4">
+          <h2 className="text-center text-2xl font-extrabold text-navy">How it works</h2>
+          <div className="mt-8 grid gap-6 sm:grid-cols-3">
+            {STEPS.map((s) => (
+              <div key={s.n} className="text-center">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold text-lg font-extrabold text-navy">
+                  {s.n}
+                </div>
+                <h3 className="mt-3 font-bold text-navy">{s.title}</h3>
+                <p className="mt-1 text-sm text-gray-600">{s.text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Link to="/signup" className="btn-primary px-8 py-3 text-base">
+              Join MSGI One
+            </Link>
+          </div>
+        </div>
       </section>
 
       <footer className="border-t border-gray-100 py-6 text-center text-xs text-gray-500">
